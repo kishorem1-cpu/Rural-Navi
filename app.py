@@ -5,13 +5,15 @@ RESTful APIs, multi-stakeholder workflows, multi-factor address disambiguation,
 evidence-based verification, safe corrections, audit logging, and PWA support.
 """
 
-from flask import Flask, request, jsonify, render_template, redirect, url_for, session
+from flask import Flask, request, jsonify, render_template, redirect, url_for, session, send_from_directory
 import sqlite3
 import os
 import secrets
 import csv
 import io
 from datetime import datetime
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 from database import get_db, normalize_house_no, calculate_confidence, init_db
 
@@ -60,6 +62,12 @@ def field_mode():
 def kiosk_mode():
     """Simplified Touchscreen Public Kiosk Interface."""
     return render_template("kiosk.html")
+
+
+@app.route("/poster")
+def poster_preview():
+    """Official Design Thinking Academic Poster Web View."""
+    return send_from_directory(BASE_DIR, "poster.html")
 
 
 @app.route("/admin")
